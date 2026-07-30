@@ -1,39 +1,46 @@
-# Example Mod
+# Better with Roles
 
-Template for making Babric mods for BTA!
+Chat and tab list roles for [Better than Adventure](https://betterthanadventure.net/) servers.
 
-**Note: *DO NOT fork this repository unless you want to contribute!***
+Each role is a tag with its own color, style, and border. Granting a role to a player prefixes their chat messages and tab list entry, and can restyle their username and message text.
 
-## Prerequisites
-- JDK for Java 21 ([Eclipse Temurin](https://adoptium.net/temurin/releases/) recommended)
-- [Intellij IDEA](https://www.jetbrains.com/idea/download/) (Scroll down for the free community edition, if using linux **DO NOT** use the flatpak distribution)
-- Minecraft Development plugin (Optional, but highly recommended)
+## Commands
 
-## Setup instructions
-   
+All of `/role` requires admin.
 
-1. Click the `Use this template` button on this repo's page above (Will only appear if logged in). Choose `Create a new repository`, you will be redirected to a new page. Enter your repo's name and description, and hit `Create repository`.  
-   To get your project, open IntelliJ IDEA and click `Clone Repository` (`Get from VCS` on older versions). Select `Repository URL` and enter your repo's url
+| Command                                   | Description                                               |
+|-------------------------------------------|-----------------------------------------------------------|
+| `/role create <roleID> <priority>`        | Create a role. Priority 0-99, where 0 is highest.         |
+| `/role delete <role>`                     | Delete a role.                                            |
+| `/role grant <role> <player>`             | Grant a role to a player.                                 |
+| `/role revoke <role> <player>`            | Revoke a role from a player.                              |
+| `/role list`                              | List every role with its priority and a live preview.     |
+| `/role reload`                            | Reload roles and config from disk.                        |
+| `/role set defaultrole <role>` \| `none`  | Set (or clear) the role shown to every player.            |
+| `/role set displaymode multi` \| `single` | Show all granted roles, or only the highest priority one. |
 
-2. After the project has finished importing, close it and open it again.  
-   If that does not work, open the right sidebar with `Gradle` on it, open `Tasks` > `fabric` and run `ideaSyncTask`.
+### Editing a role
 
-3. Create a new run configuration by going in `Run > Edit Configurations`.  
-   Then click on the plus icon and select Gradle. In the `Tasks and Arguments` field enter `build`.  
-   Running it will build your finished jar files and put them in `build/libs/`.
+`/role edit <role> priority <0-99>`
 
-4. Lastly, open `File` > `Settings` and head to `Build, Execution, Development` > `Build Tools` > `Gradle`.  
-   Make sure `Build and run using` and `Run tests using` is set to `Gradle`.
+`/role edit <role> display …`
 
-5. Done! Now, all that's left is to change every mention of `examplemod` and `turniplabs` to your own mod id and mod group, respectively. Happy modding!
+| Subcommand                                  | Description                         |
+|---------------------------------------------|-------------------------------------|
+| `name <text>`                               | The text shown inside the role tag. |
+| `color <color\|hex>`                        | Tag colour, by name or hex.         |
+| `underline\|bold\|italics <bool>`           | Tag styling.                        |
+| `border color <color\|hex>`                 | Border color.                       |
+| `border style none\|bracket\|curly\|caret`  | Border style.                       |
+| `border style custom prefix\|suffix <text>` | Custom border affixes.              |
 
-## Tips
+`/role edit <role> username border …` - same `color` and `style` options, applied to the brackets around the player's name.
 
-1. If you haven't already you should join the BTA modding discord! https://discord.gg/FTUNJhswBT
-2. You can set your username when launching the client run configuration by setting `--username <username>` in your program arguments.
-3. When launching the server run configuration you may want to remove the `nogui` program argument in order to see the regular server GUI.
-4. In Intellij you can double press shift or press ctrl+N to search class files, change the search from the default `Project Files` to `All Places` you can easily explore the classes for your dependencies and even BTA itself.
-5. In Intellij if ctrl+left-click on a field or method you can quickly get information on when and where that field or method is assign or used.
-6. Ensure IntelliJ is updated to the latest version. This is important because this template uses the latest Gradle version and if your IntelliJ installation is outdated, it may not support the latest version.
-7. In the `examplemod.mixins.json` you'll see `"compatibilityLevel": "JAVA_${java}",` along with an error message from the `Minecraft Development` plugin stating `Cannot resolve compatibility level 'JAVA_${java}'`. You can safely ignore this. The Gradle build system has been set up to grab the Java version from your `gradle.properties` and replace `${java}` with it. So the compiled binary will properly have it as `JAVA_8`.
+`/role edit <role> text color\|underline\|bold\|italics …` - styling applied to the player's chat message body.
 
+## Notes
+
+- Roles live in `config/betterwithroles/roles/<roleID>.json`, one file per role; the default role and display mode live in `config/betterwithroles/config.json`.
+- Role files from MelonUtilities can be copied into `config/betterwithroles/roles/` unchanged - both the current format and the older prose-key format are read. The `defaultRole` and `displayMode` values previously lived in MelonUtilities' `config.json`; set them again with `/role set`.
+- Colors accept a name (`red`, `light_blue`, `lime`, …) or a hex value.
+- The mod is server-side; clients do not need it installed.

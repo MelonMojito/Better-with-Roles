@@ -1,11 +1,11 @@
 {
 	"schemaVersion": 1,
-	"id": "examplemod",
+	"id": "betterwithroles",
 	"version": "${version}",
-	"name": "Example Mod",
-	"description": "This mod aims to help new BTA modders.",
+	"name": "Better with Roles",
+	"description": "Chat and tab list roles for BTA servers.",
 	"authors": [
-		"Turnip Labs"
+		"MelonMojito"
 	],
 	"contact": {
 		"homepage": "",
@@ -16,16 +16,17 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"turniplabs.examplemod.ExampleMod"
+			"betterwithroles.BetterWithRoles"
 		]
 	},
 	"mixins": [
-		"examplemod.mixins.json"
+		"betterwithroles.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=${fabricloader}",
 		"minecraft": "*",
-		"java": ">=${java}"
+		"java": ">=${java}",
+		"halplibe": ">=${halplibe}"
 	},
 	"suggests": {
 		"modmenu": ">=${modmenu}"
