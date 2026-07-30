@@ -63,7 +63,7 @@ public abstract class PacketHandlerServerMixin {
 		}
 
 		if (!granted.isEmpty()) {
-			if (Data.MainConfig.config.displayMode.equals("multi")) {
+			if (Data.MainConfig.config().displayMode.equals("multi")) {
 				StringBuilder roleDisplays = new StringBuilder();
 				for (Role role : granted) {
 					roleDisplays.append(RoleBuilder.buildRoleDisplay(role));
@@ -72,7 +72,7 @@ public abstract class PacketHandlerServerMixin {
 					return defaultRoleDisplay + roleDisplays + roleUsername + roleTextFormatting + message;
 				}
 				return roleDisplays + roleUsername + roleTextFormatting + message;
-			} else if (Data.MainConfig.config.displayMode.equals("single")) {
+			} else if (Data.MainConfig.config().displayMode.equals("single")) {
 				return RoleBuilder.buildRoleDisplay(highest) + roleUsername + roleTextFormatting + message;
 			}
 			//unrecognised display mode: leave the message to vanilla

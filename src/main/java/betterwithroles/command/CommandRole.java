@@ -1,7 +1,7 @@
 package betterwithroles.command;
 
 import betterwithroles.Role;
-import betterwithroles.util.RoleUtil;
+import melib.util.TextColors;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.ArgumentTypeBool;
 import com.mojang.brigadier.arguments.ArgumentTypeInteger;
@@ -96,7 +96,7 @@ public class CommandRole implements CommandManager.CommandRegistry{
 								{
 									PlayerServer sender = (PlayerServer) context.getSource().getSender(); if(sender == null){return 0;}
 									Role role = context.getArgument("role", Role.class);
-									String hex = RoleUtil.breakDownHex(context.getArgument("hex", String.class));
+									String hex = TextColors.breakDownHex(context.getArgument("hex", String.class));
 									return CommandLogicRole.roleEditDisplayColorHEX(sender, role, hex);
 								}
 							)
@@ -155,7 +155,7 @@ public class CommandRole implements CommandManager.CommandRegistry{
 									{
 										PlayerServer sender = (PlayerServer) context.getSource().getSender(); if(sender == null){return 0;}
 										Role role = context.getArgument("role", Role.class);
-										String hex = RoleUtil.breakDownHex(context.getArgument("hex", String.class));
+										String hex = TextColors.breakDownHex(context.getArgument("hex", String.class));
 										return CommandLogicRole.roleEditDisplayBorderColorHEX(sender, role, hex);
 									}
 								)
@@ -245,7 +245,7 @@ public class CommandRole implements CommandManager.CommandRegistry{
 									{
 										PlayerServer sender = (PlayerServer) context.getSource().getSender(); if(sender == null){return 0;}
 										Role role = context.getArgument("role", Role.class);
-										String hex = RoleUtil.breakDownHex(context.getArgument("hex", String.class));
+										String hex = TextColors.breakDownHex(context.getArgument("hex", String.class));
 										return CommandLogicRole.roleEditUsernameBorderColorHEX(sender, role, hex);
 									}
 								)
@@ -334,7 +334,7 @@ public class CommandRole implements CommandManager.CommandRegistry{
 								{
 									PlayerServer sender = (PlayerServer) context.getSource().getSender(); if(sender == null){return 0;}
 									Role role = context.getArgument("role", Role.class);
-									String hex = RoleUtil.breakDownHex(context.getArgument("hex", String.class));
+									String hex = TextColors.breakDownHex(context.getArgument("hex", String.class));
 									return CommandLogicRole.roleEditTextColorHEX(sender, role, hex);
 								}
 							)

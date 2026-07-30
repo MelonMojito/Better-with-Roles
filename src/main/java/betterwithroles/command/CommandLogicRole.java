@@ -1,10 +1,11 @@
 package betterwithroles.command;
 
+import melib.util.Profiles;
 import betterwithroles.Role;
 import betterwithroles.RoleBuilder;
 import betterwithroles.config.Data;
-import betterwithroles.util.Feedback;
-import betterwithroles.util.RoleUtil;
+import melib.util.Feedback;
+import melib.util.TextColors;
 import com.mojang.brigadier.Command;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.net.command.TextFormatting;
@@ -19,20 +20,20 @@ public class CommandLogicRole {
 
 	public static int roleReload(PlayerServer sender) {
 		Data.Roles.reload();
-		Feedback.success(sender, "Reloaded %s Role(s)!", Data.Roles.roleDataHashMap.size());
+		Feedback.success(sender, "Reloaded %s Role(s)!", Data.Roles.size());
 		Data.MainConfig.reload();
 		Feedback.success(sender, "Reloaded Config!");
 		return Command.SINGLE_SUCCESS;
 	}
 
 	public static int roleList(PlayerServer sender) {
-		if (Data.Roles.roleDataHashMap.isEmpty()) {
+		if (Data.Roles.isEmpty()) {
 			sender.sendMessage(TextFormatting.GRAY + "< " + TextFormatting.LIGHT_GRAY + "Roles: " + TextFormatting.GRAY + " >");
 			sender.sendMessage(TextFormatting.GRAY + "  -No Roles Created-");
 			return Command.SINGLE_SUCCESS;
 		}
 		sender.sendMessage(TextFormatting.GRAY + "< " + TextFormatting.LIGHT_GRAY + "Roles: " + TextFormatting.GRAY + " >");
-		for (Role role : Data.Roles.roleDataHashMap.values()) {
+		for (Role role : Data.Roles.values()) {
 			sender.sendMessage(TextFormatting.GRAY + "  > " + TextFormatting.LIGHT_GRAY + "Role ID: " + TextFormatting.GRAY + "[" + TextFormatting.LIGHT_GRAY + role.roleID + TextFormatting.GRAY + "]" + TextFormatting.LIGHT_GRAY + " - Priority: " + TextFormatting.GRAY + "[" + TextFormatting.LIGHT_GRAY + role.priority + TextFormatting.GRAY + "]");
 			sender.sendMessage(TextFormatting.GRAY + "    > " + RoleBuilder.buildRoleDisplay(role)
 				+ RoleBuilder.buildRoleUsername(role, sender.getDisplayName())
@@ -60,7 +61,7 @@ public class CommandLogicRole {
 	public static void roleGrant(PlayerServer sender, String targetUsername, Role role) {
 		Pair<UUID, String> profile;
 		try {
-			profile = RoleUtil.getProfileFromUsername(targetUsername);
+			profile = Profiles.getProfileFromUsername(targetUsername);
 		} catch (NullPointerException e) {
 			Feedback.error(sender, "Failed to Grant Role %s to Player %s (Player Does not Exist)", role.roleID, targetUsername);
 			return;
@@ -93,7 +94,7 @@ public class CommandLogicRole {
 	}
 
 	public static int roleCreate(PlayerServer sender, String roleID, int rolePriority) {
-		if (Data.Roles.roleDataHashMap.containsKey(roleID)) {
+		if (Data.Roles.contains(roleID)) {
 			Feedback.error(sender, "Failed to Create Role with RoleID %s (Role Already Exists)", roleID);
 			return Command.SINGLE_SUCCESS;
 		}
@@ -112,7 +113,7 @@ public class CommandLogicRole {
 	}
 
 	public static int roleSetDefaultroleROLEID(PlayerServer sender, @NotNull Role role) {
-		Data.MainConfig.config.defaultRole = role.roleID;
+		Data.MainConfig.config().defaultRole = role.roleID;
 		Data.MainConfig.save();
 		Feedback.success(sender, "Set Default Role to %s", role.roleID);
 		return Command.SINGLE_SUCCESS;
@@ -120,21 +121,21 @@ public class CommandLogicRole {
 	}
 
 	public static int roleSetDefaultroleNone(PlayerServer sender) {
-		Data.MainConfig.config.defaultRole = null;
+		Data.MainConfig.config().defaultRole = null;
 		Data.MainConfig.save();
 		Feedback.destructive(sender, "Removed Default Role");
 		return Command.SINGLE_SUCCESS;
 	}
 
 	public static int roleSetDisplaymodeSingle(PlayerServer sender) {
-		Data.MainConfig.config.displayMode = "single";
+		Data.MainConfig.config().displayMode = "single";
 		Data.MainConfig.save();
 		Feedback.success(sender, "Set Display Mode to %s", "single");
 		return Command.SINGLE_SUCCESS;
 	}
 
 	public static int roleSetDisplaymodeMulti(PlayerServer sender) {
-		Data.MainConfig.config.displayMode = "multi";
+		Data.MainConfig.config().displayMode = "multi";
 		Data.MainConfig.save();
 		Feedback.success(sender, "Set Display Mode to %s", "multi");
 		return Command.SINGLE_SUCCESS;

@@ -2,6 +2,8 @@ package betterwithroles;
 
 import betterwithroles.command.CommandRole;
 import betterwithroles.config.Data;
+import melib.MelibCommands;
+import melib.MelibServer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -21,14 +23,13 @@ public class BetterWithRoles implements ModInitializer {
 		LOGGER.info("Better with Roles initializing!");
 		Data.MainConfig.reload();
 		Data.Roles.reload();
+		MelibCommands.onServerRegister(BetterWithRoles::registerServerCommands);
+		MelibServer.onStarted(BetterWithRoles::afterServerStart);
 		LOGGER.info("Better with Roles initialized!");
 	}
 
 	public static void registerServerCommands() {
 		CommandManager.registerCommand(new CommandRole());
-	}
-
-	public static void registerClientCommands() {
 	}
 
 	public static void afterServerStart() {
