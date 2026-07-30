@@ -1,7 +1,7 @@
 package betterwithroles;
 
 import betterwithroles.config.Data;
-import betterwithroles.util.RoleUtil;
+import melib.util.TextColors;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.net.command.TextFormatting;
 import org.jetbrains.annotations.Nullable;
@@ -19,7 +19,7 @@ public class RoleBuilder {
 	 */
 	public static List<Role> grantedRoles(UUID playerUUID) {
 		List<Role> granted = new ArrayList<>();
-		for (Role role : Data.Roles.roleDataHashMap.values()) {
+		for (Role role : Data.Roles.values()) {
 			if (role.playersGrantedRole.contains(playerUUID)) {
 				granted.add(role);
 			}
@@ -39,14 +39,14 @@ public class RoleBuilder {
 	}
 
 	public static @Nullable Role defaultRole() {
-		return Data.Roles.roleDataHashMap.get(Data.MainConfig.config.defaultRole);
+		return Data.Roles.get(Data.MainConfig.config().defaultRole);
 	}
 
 	public static String buildRoleDisplay(Role role){
 		String roleDisplay = "";
 
-		String borderColor = RoleUtil.getCodeOrHex(role.displayBorderColor);
-		String roleColor = RoleUtil.getCodeOrHex(role.displayColor);
+		String borderColor = TextColors.getCodeOrHex(role.displayBorderColor);
+		String roleColor = TextColors.getCodeOrHex(role.displayColor);
 
 		if(role.isDisplayUnderlined){
 			roleDisplay = roleDisplay + TextFormatting.UNDERLINE.toString();
@@ -80,8 +80,8 @@ public class RoleBuilder {
 	public static String buildRoleUsername(Role role, String username){
 		String roleUsername = "";
 
-		String borderColor = RoleUtil.getCodeOrHex(role.usernameBorderColor);
-		String roleColor = RoleUtil.getCodeOrHex(role.usernameColor);
+		String borderColor = TextColors.getCodeOrHex(role.usernameBorderColor);
+		String roleColor = TextColors.getCodeOrHex(role.usernameColor);
 
 		if(role.isUsernameUnderlined){
 			roleUsername = roleUsername + TextFormatting.UNDERLINE.toString();
@@ -115,7 +115,7 @@ public class RoleBuilder {
 	public static String buildRoleTextFormat(Role role){
 		String roleTextFormat = "";
 
-		String color = RoleUtil.getCodeOrHex(role.textColor);
+		String color = TextColors.getCodeOrHex(role.textColor);
 
 		if(role.isTextUnderlined){
 			roleTextFormat = roleTextFormat + TextFormatting.UNDERLINE.toString();
@@ -144,7 +144,7 @@ public class RoleBuilder {
 		List<Role> granted = grantedRoles(player.uuid);
 
 		if(!granted.isEmpty()){
-			if (Data.MainConfig.config.displayMode.equals("single")) {
+			if (Data.MainConfig.config().displayMode.equals("single")) {
 				Role highest = highestPriorityRole(player.uuid);
 				return highest != null ? buildRoleDisplay(highest) : "";
 			}

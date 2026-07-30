@@ -47,7 +47,7 @@ public class ArgumentTypeRole implements ArgumentType<Role>{
 	}
 
 	public Collection<Role> roles() {
-		return new ArrayList<>(Data.Roles.roleDataHashMap.values());
+		return new ArrayList<>(Data.Roles.values());
 	}
 
 	public Collection<String> getExamples() {

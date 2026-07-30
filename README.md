@@ -2,6 +2,8 @@
 
 Chat and tab list roles for [Better than Adventure](https://betterthanadventure.net/) servers.
 
+Requires [Melib](https://github.com/MelonMojito/Melib).
+
 Each role is a tag with its own color, style, and border. Granting a role to a player prefixes their chat messages and tab list entry, and can restyle their username and message text.
 
 ## Commands

@@ -1,6 +1,6 @@
 package betterwithroles.command;
 
-import betterwithroles.util.RoleUtil;
+import melib.util.TextColors;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -28,7 +28,7 @@ public class ArgumentTypeColor implements ArgumentType<String> {
 	public String parse(StringReader reader) throws CommandSyntaxException {
 		final String string = reader.readString();
 
-		for (Map.Entry<String, String> entry : RoleUtil.colorSectionMap.entrySet()) {
+		for (Map.Entry<String, String> entry : TextColors.colorSectionMap.entrySet()) {
 			if (entry.getKey().equalsIgnoreCase(string)) {
 				return string;
 			}
@@ -37,7 +37,7 @@ public class ArgumentTypeColor implements ArgumentType<String> {
 	}
 
 	public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-		for(Map.Entry<String, String> entry : RoleUtil.colorSectionMap.entrySet()){
+		for(Map.Entry<String, String> entry : TextColors.colorSectionMap.entrySet()){
 			if (entry.getKey().startsWith(builder.getRemainingLowerCase())) {
 				builder.suggest(entry.getKey());
 			}
@@ -47,7 +47,7 @@ public class ArgumentTypeColor implements ArgumentType<String> {
 	}
 
 	public Collection<String> colors() {
-		return new ArrayList<>(RoleUtil.colorSectionMap.keySet());
+		return new ArrayList<>(TextColors.colorSectionMap.keySet());
 	}
 
 	public Collection<String> getExamples() {
